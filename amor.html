@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Amor de mi vida</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script&family=Poppins:wght@300&display=swap');
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(180deg,#2a001f,#000);
+  color:white;
+  overflow-x:hidden;
+}
+
+/* HEADER ROMÁNTICO */
+header{
+  text-align:center;
+  padding:35px 15px;
+}
+
+header h1{
+  font-family:'Dancing Script',cursive;
+  font-size:2.8em;
+  color:#ff9ed6;
+  text-shadow:0 0 15px #ff4fb3;
+}
+
+header p{
+  opacity:.8;
+}
+
+/* MENSAJE */
+.mensaje{
+  text-align:center;
+  font-family:'Dancing Script',cursive;
+  font-size:1.5em;
+  padding:10px 20px;
+  color:#ffd1ec;
+}
+
+/* ALBUM */
+.album{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:25px;
+  padding:20px;
+}
+
+/* FOTO POLAROID */
+.foto{
+  background:white;
+  padding:10px;
+  border-radius:10px;
+  transform:rotate(-2deg);
+  transition:.4s;
+  box-shadow:0 10px 20px rgba(0,0,0,.5);
+}
+
+.foto:nth-child(even){
+  transform:rotate(2deg);
+}
+
+.foto:hover{
+  transform:scale(1.05) rotate(0deg);
+}
+
+.foto img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  cursor:pointer;
+}
+
+.caption{
+  color:black;
+  text-align:center;
+  font-size:.9em;
+  margin-top:5px;
+}
+
+/* VISOR */
+#visor{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:black;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+  animation:fade .3s;
+}
+
+#visor img{
+  max-width:95%;
+  max-height:95%;
+}
+
+@keyframes fade{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+/* BOTON */
+a{
+  display:block;
+  text-align:center;
+  margin:25px;
+  color:#ff9ed6;
+  text-decoration:none;
+}
+
+/* CORAZONES FLOTANTES */
+.corazon{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation:subir 6s linear forwards;
+  pointer-events:none;
+  opacity:.8;
+}
+
+@keyframes subir{
+  0%{
+    transform:translateY(0) scale(1);
+    opacity:0;
+  }
+  20%{
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-110vh) scale(1.5);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>💗 Amor de mi vida 💗</h1>
+<p>Nuestros recuerdos juntos</p>
+</header>
+
+<div class="mensaje">
+Contigo los momentos simples se vuelven eternos ✨
+</div>
+
+<div class="album">
+
+<div class="foto">
+<img src="Primero.gif"
+onclick="abrirImagen(this.src)">
+<div class="caption">Nuestro primer recuerdo 💕</div>
+</div>
+
+<div class="foto">
+<img src="Fotito.webp"
+onclick="abrirImagen(this.src)">
+<div class="caption">Un día feliz contigo ✨</div>
+</div>
+
+<div class="foto">
+<img src="Actual.jpg"
+onclick="abrirImagen(this.src)">
+<div class="caption">Momentos que guardo en el corazón ❤️</div>
+</div>
+
+</div>
+
+<a href="index.html">⬅ Volver</a>
+
+<!-- VISOR -->
+<div id="visor" onclick="cerrarImagen()">
+<img id="imgGrande">
+</div>
+
+<script>
+function abrirImagen(src){
+  document.getElementById("visor").style.display="flex";
+  document.getElementById("imgGrande").src=src;
+}
+
+function cerrarImagen(){
+  document.getElementById("visor").style.display="none";
+}
+</script>
+
+<script>
+function crearCorazon(){
+  const corazon = document.createElement("div");
+  corazon.className = "corazon";
+  corazon.innerHTML = "️💗";
+
+  corazon.style.left = Math.random()*100 + "vw";
+  corazon.style.fontSize = (15 + Math.random()*25) + "px";
+
+  document.body.appendChild(corazon);
+
+  setTimeout(()=>{
+    corazon.remove();
+  },6000);
+}
+
+/* crear corazones cada cierto tiempo */
+setInterval(crearCorazon, 900);
+</script>
+
+</body>
+</html>

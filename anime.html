@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anime & Manga</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap');
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:#0b0f1a;
+  color:white;
+}
+
+/* HEADER */
+header{
+  text-align:center;
+  padding:30px;
+}
+
+header h1{
+  margin:0;
+  color:#7c3aed;
+}
+
+/* SECCIONES */
+.seccion{
+  padding:20px;
+}
+
+.seccion h2{
+  border-left:5px solid #7c3aed;
+  padding-left:10px;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:15px;
+  margin-top:15px;
+}
+
+/* TARJETA */
+.card{
+  background:#121826;
+  border-radius:12px;
+  overflow:hidden;
+  transition:.3s;
+}
+
+.card:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 15px #7c3aed;
+}
+
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+
+.card p{
+  text-align:center;
+  padding:8px;
+  font-size:.9em;
+}
+
+/* BOTON */
+a{
+  display:block;
+  text-align:center;
+  margin:25px;
+  color:#7c3aed;
+  text-decoration:none;
+}
+
+/* ================= ANIME STYLE ================= */
+
+.anime{
+  background: linear-gradient(180deg,#0b0f1a,#111827);
+}
+
+.anime h2{
+  color:#a855f7;
+  text-shadow:0 0 10px #a855f7;
+}
+
+.anime .card{
+  background:#141b2d;
+}
+
+.anime .card:hover{
+  box-shadow:0 0 20px #a855f7;
+}
+
+/* ================= MANGA STYLE ================= */
+
+.manga{
+  background:#f5f5f5;
+  color:black;
+  padding-top:30px;
+}
+
+.manga h2{
+  color:black;
+  border-left:5px solid black;
+}
+
+/* tarjetas manga estilo panel */
+.manga .card{
+  background:white;
+  border:2px solid black;
+  filter:grayscale(100%);
+}
+
+.manga .card:hover{
+  transform:scale(1.05);
+  filter:grayscale(0%);
+  box-shadow:5px 5px 0 black;
+}
+
+.manga p{
+  color:black;
+  font-weight:bold;
+}
+
+.rating{
+  text-align:center;
+  color:#facc15;
+  font-size:1.1em;
+  padding-bottom:10px;
+  letter-spacing:2px;
+}
+.favorito{
+  text-align:center;
+  padding:25px;
+  background:linear-gradient(45deg,#1f0933,#000);
+}
+
+.favorito img{
+  width:90%;
+  max-width:600px;
+  border-radius:15px;
+  margin:15px 0;
+  box-shadow:0 0 25px #a855f7;
+}
+
+.favorito h3{
+  margin:5px;
+  color:#a855f7;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="favorito">
+
+<h2>❤ Manga fav</h2>
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3wi0FqMmKP_KZoyorN7lRbAhk6NKBPS_gB4nTwK94Xg&s=10">
+
+<h3>Tokyo Ghoul</h3>
+<p>Una historia que me marcó por su oscuridad, arte, profundidad y sobre todo el desarrollo de su protagonista</p>
+
+</div>
+  <h1>🎌 Anime & Manga</h1>
+  <p>Historias que forman parte de mi vida</p>
+</header>
+
+<section class="anime">
+
+<div class="seccion">
+<h2>✅ Anime vistos</h2>
+<div class="grid">
+
+<div class="card">
+<img src="https://m.media-amazon.com/images/S/pv-target-images/a72dcec6d4fb54bb50c1f4880757c6df1c6258036e014fe03480fd0f127ad68d.jpg">
+<p>Attack on Titan</p>
+
+<div class="rating">
+★★★★☆
+</div>>
+
+</div>
+</div>
+
+<div class="card">
+<img src="https://m.media-amazon.com/images/M/MV5BMjBlNTExMDAtMWZjZi00MDc5LWFkMjgtZDU0ZWQ5ODk3YWY5XkEyXkFqcGc@._V1_.jpg">
+<p>Jujutsu Kaisen</p>
+
+<div class="rating">
+★★★★☆
+</div>>
+
+</div>
+</div>
+
+<div class="seccion">
+<h2>🔄 En proceso</h2>
+<div class="grid">
+
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkSE86YCN2D6cO_gHo5THXnMFfxWDlIuvy6GlJi5J2fLMAUglfDbDhMWRF&s=10">
+<p>One Piece</p>
+</div>
+
+</div>
+</div>
+
+<div class="seccion">
+<h2>⭐ Ver a futuro</h2>
+<div class="grid">
+
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1Nx-j0N_6dLCuVKYWWYNXMzjsluchIXezIBDcES46j103lk7t1R13_PCU&s=10">
+<p>Fire Force</p>
+</div>
+
+</div>
+</div>
+
+</section>
+
+<section class="manga">
+
+<div class="seccion">
+<h2>📖 Manga leídos</h2>
+<div class="grid">
+
+<div class="card">
+<img src="https://i0.wp.com/www.gamerfocus.co/wp-content/uploads/2021/08/Berserk.jpg?resize=860%2C375&ssl=1">
+<p>Berserk</p>
+</div>
+
+</div>
+</div>
+
+<div class="seccion">
+<h2>📖 Leyendo</h2>
+<div class="grid">
+
+<div class="card">
+<img src="https://http2.mlstatic.com/D_NQ_NP_761471-MLM83716355656_042025-O.webp">
+<p>Chainsaw Man</p>
+</div>
+
+</div>
+</div>
+
+<div class="seccion">
+<h2>⭐ Leer después</h2>
+<div class="grid">
+
+<div class="card">
+<img src="https://imgv2-2-f.scribdassets.com/img/document/437957483/original/6097908f5d/1?v=1">
+<p>Vagabond</p>
+</div>
+
+</div>
+</div>
+
+</section>
+
+<a href="index.html">⬅ Volver</a>
+
+</body>
+</html>

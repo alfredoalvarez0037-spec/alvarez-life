@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Álvarez Life</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0f0f0f, #1a1a2e);
+  color: white;
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  padding: 40px 20px;
+  background: radial-gradient(circle, #16213e, #0f3460);
+  box-shadow: 0 0 20px #000;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.5em;
+  color: #00f5d4;
+  text-shadow: 0 0 10px #00f5d4;
+}
+
+header p {
+  opacity: 0.8;
+}
+
+a {
+  text-decoration: none;
+  color: white;
+}
+
+/* CARDS */
+section {
+  padding: 20px;
+}
+
+.card {
+  background: rgba(31, 64, 104, 0.8);
+  margin: 20px 0;
+  padding: 20px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 15px rgba(0,255,212,0.2);
+  transition: 0.4s;
+}
+
+.card:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 0 25px #00f5d4;
+}
+
+h2 {
+  color: #00f5d4;
+}
+
+/* ANIMACIÓN DE ENTRADA */
+.card {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: aparecer 0.8s forwards;
+}
+
+.card:nth-child(1) { animation-delay: 0.2s; }
+.card:nth-child(2) { animation-delay: 0.4s; }
+.card:nth-child(3) { animation-delay: 0.6s; }
+.card:nth-child(4) { animation-delay: 0.8s; }
+.card:nth-child(5) { animation-delay: 1s; }
+
+@keyframes aparecer {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* EFECTO GLOW */
+.card:hover h2 {
+  text-shadow: 0 0 10px #00f5d4;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Álvarez Life</h1>
+  <p>Pequeñas partes de mi vida :v</p>
+</header>
+<section>
+
+<a href="amor.html">
+  <div class="card">
+    <h2>💗 Amor de mi vida 💗</h2>
+    <p>Es la personita que le da sentido a mi vida</p>
+  </div>
+</a>
+
+<a href="dibujos.html">
+  <div class="card">
+    <h2>🎨 Dibujos</h2>
+    <p>Mi progreso en el arte.</p>
+  </div>
+</a>
+
+<a href="amigos.html">
+  <div class="card">
+    <h2>🫂 Mis amigos</h2>
+    <p>Momentos con los Bruchis (ni nos tomamos fotos)</p>
+  </div>
+</a>
+
+<a href="trabajos.html">
+  <div class="card">
+    <h2>💼 Trabajos</h2>
+    <p>Lo que hago y aprendo</p>
+  </div>
+</a>
+
+<a href="anime.html">
+  <div class="card">
+    <h2>🔥 Animes & Mangas vistos</h2>
+    <p>Historias vistas algunas me gustaron y otras no xd</p>
+  </div>
+</a>
+
+</section>
+
+</body>
+</html>

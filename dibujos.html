@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis Dibujos</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #0a0a0a;
+  color: white;
+}
+
+/* VISOR */
+##visor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s;
+}
+
+#visor img {
+  max-width: 100%;
+  max-height: 100%;
+  transition: transform 0.3s;
+  touch-action: none;
+}
+
+/* BOTÓN CERRAR */
+.cerrar {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 25px;
+  color: white;
+}
+
+/* ANIMACIÓN */
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.5em;
+  letter-spacing: 2px;
+}
+
+header p {
+  opacity: 0.6;
+  font-style: italic;
+}
+
+/* GALERÍA ESTILO MASONRY */
+.galeria {
+  column-count: 2;
+  column-gap: 10px;
+  padding: 10px;
+}
+
+.galeria img {
+  width: 100%;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  filter: grayscale(100%) brightness(0.8);
+  transition: 0.4s;
+  cursor: pointer;
+}
+
+/* EFECTO ARTÍSTICO */
+.galeria img:hover {
+  filter: grayscale(0%) brightness(1);
+  transform: scale(1.02);
+}
+
+/* TEXTO SOBRE IMAGEN (OPCIONAL) */
+.card {
+  position: relative;
+}
+
+.texto {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  font-size: 0.9em;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.card:hover .texto {
+  opacity: 1;
+}
+
+/* BOTÓN */
+a {
+  display: block;
+  text-align: center;
+  margin: 20px;
+  color: white;
+  text-decoration: none;
+  opacity: 0.6;
+}
+
+a:hover {
+  opacity: 1;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Mis Dibujos</h1>
+  <p>Arte, progreso y expresión personal</p>
+</header>
+
+<section class="galeria">
+
+  <div class="card">
+    <img src="guts.jpg" onclick="abrirImagen(this.src)">
+
+  <div class="card">
+    <img src="guts.jpg" onclick="abrirImagen(this.src)">
+    <div class="texto">Dibujo 2</div>
+  </div>
+
+  <div class="card">
+    <img src="guts.jpg" onclick="abrirImagen(this.src)">
+    <div class="texto">Dibujo 3</div>
+  </div>
+
+  <div class="card">
+    <img src="guts.jpg" onclick="abrirImagen(this.src)">
+    <div class="texto">Dibujo 4</div>
+  </div>
+
+</section>
+
+<a href="index.html">⬅ Volver</a>
+<!-- VISOR DE IMÁGENES -->
+<div id="visor">
+  <span class="cerrar" onclick="cerrarImagen()">✕</span>
+  <img id="imgGrande">
+</div>
+
+</body>
+
+<script>
+let imagenes = [];
+let indexActual = 0;
+let escala = 1;
+
+/* CARGAR IMÁGENES */
+window.onload = () => {
+  imagenes = Array.from(document.querySelectorAll(".galeria img"));
+};
+
+/* ABRIR */
+function abrirImagen(src) {
+  document.getElementById("visor").style.display = "flex";
+  document.getElementById("imgGrande").src = src;
+  indexActual = imagenes.findIndex(img => img.src === src);
+}
+
+/* CERRAR */
+function cerrarImagen() {
+  document.getElementById("visor").style.display = "none";
+  escala = 1;
+  document.getElementById("imgGrande").style.transform = "scale(1)";
+}
+
+/* DESLIZAR */
+let startX = 0;
+
+document.getElementById("visor").addEventListener("touchstart", e => {
+  startX = e.touches[0].clientX;
+});
+
+document.getElementById("visor").addEventListener("touchend", e => {
+  let endX = e.changedTouches[0].clientX;
+
+  if (startX - endX > 50) {
+    siguiente();
+  } else if (endX - startX > 50) {
+    anterior();
+  }
+});
+
+/* SIGUIENTE */
+function siguiente() {
+  indexActual = (indexActual + 1) % imagenes.length;
+  document.getElementById("imgGrande").src = imagenes[indexActual].src;
+}
+
+/* ANTERIOR */
+function anterior() {
+  indexActual = (indexActual - 1 + imagenes.length) % imagenes.length;
+  document.getElementById("imgGrande").src = imagenes[indexActual].src;
+}
+
+/* ZOOM CON DEDOS */
+let distanciaInicial = 0;
+
+document.getElementById("imgGrande").addEventListener("touchmove", e => {
+  if (e.touches.length === 2) {
+    let dx = e.touches[0].clientX - e.touches[1].clientX;
+    let dy = e.touches[0].clientY - e.touches[1].clientY;
+    let distancia = Math.sqrt(dx*dx + dy*dy);
+
+    if (distanciaInicial === 0) {
+      distanciaInicial = distancia;
+    }
+
+    escala = distancia / distanciaInicial;
+    e.target.style.transform = "scale(" + escala + ")";
+  }
+});
+
+document.getElementById("imgGrande").addEventListener("touchend", () => {
+  distanciaInicial = 0;
+});
+</script>
+
+</html>
+

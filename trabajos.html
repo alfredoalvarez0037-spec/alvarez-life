@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis Trabajos</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap');
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:#0a0a0a;
+  color:white;
+}
+
+/* HEADER */
+header{
+  text-align:center;
+  padding:30px;
+}
+
+header h1{
+  margin:0;
+  font-weight:600;
+  letter-spacing:2px;
+}
+
+header p{
+  opacity:.6;
+}
+
+/* GRID */
+.contenedor{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:20px;
+  padding:20px;
+}
+
+/* TARJETA */
+.trabajo{
+  background:#111;
+  border-radius:15px;
+  overflow:hidden;
+  transition:.3s;
+  border:1px solid #222;
+}
+
+/* EFECTO PRO */
+.trabajo:hover{
+  transform:translateY(-8px);
+  box-shadow:0 10px 25px rgba(0,255,180,.3);
+}
+
+.trabajo img{
+  width:100%;
+  display:block;
+}
+
+/* TEXTO */
+.info{
+  padding:15px;
+}
+
+.info h3{
+  margin:0;
+  color:#00ffc3;
+}
+
+.info p{
+  font-size:.9em;
+  opacity:.7;
+}
+
+/* BOTON */
+a{
+  display:block;
+  text-align:center;
+  margin:25px;
+  color:#00ffc3;
+  text-decoration:none;
+}
+
+button{
+  margin-top:10px;
+  padding:8px 12px;
+  border:none;
+  background:#00ffc3;
+  color:black;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.detalle{
+  display:none;
+  margin-top:10px;
+  font-size:.85em;
+  opacity:.8;
+}
+
+#visor{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:black;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+}
+
+#visor img{
+  max-width:95%;
+  max-height:95%;
+}
+
+.skills{
+  padding:20px;
+}
+
+.skill{
+  margin:10px 0;
+}
+
+.barra{
+  background:#222;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.barra div{
+  height:10px;
+  background:#00ffc3;
+  animation:cargar 2s;
+}
+
+@keyframes cargar{
+  from{width:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>💼 Mis Trabajos</h1>
+  <p>Cosas que he creado y aprendido</p>
+  <div class="skills">
+
+<h3>⚡ Habilidades</h3>
+
+<div class="skill">
+  <span>Reparación</span>
+  <div class="barra"><div style="width:80%"></div></div>
+</div>
+
+<div class="skill">
+  <span>Dibujo</span>
+  <div class="barra"><div style="width:65%"></div></div>
+</div>
+
+<div class="skill">
+  <span>Programación Web</span>
+  <div class="barra"><div style="width:50%"></div></div>
+</div>
+
+</div>
+</header>
+
+<div class="contenedor">
+
+  <div class="trabajo">
+    <img src="imagen.jpg" onclick="abrirImagen(this.src)">
+    <div class="info">
+      <h3>Reparación de samsung a03 core</h3>
+      <p><button onclick="verDetalle(this)">Ver detalles</button>
+<p class="detalle">
+A este dispositivo le hice un cambio de pantalla y tambien se le tuvo que cambiar el centro de carga
+</p>
+    </div>
+  </div>
+
+  <div class="trabajo">
+    <img src="imagen.jpg" onclick="abrirImagen(this.src)">
+    <div class="info">
+      <h3>Proyecto Web</h3>
+<button onclick="verDetalle(this)">Ver detalles</button>
+<p class="detalle">
+Este es la pagina de ahora que lo hice desde el cel con la Aplicación Acode
+</p>
+    </div>
+  </div>
+
+  <div class="trabajo">
+    <img src="imagen.jpg" onclick="abrirImagen(this.src)">
+    <div class="info">
+      <h3>Moto taxi</h3>
+      <button onclick="verDetalle(this)">Ver detalles</button>
+<p class="detalle">
+Transportista xd
+</p>
+  
+  </div>
+
+</div>
+
+<a href="index.html">⬅ Volver</a>
+
+<script>
+function verDetalle(btn){
+  let detalle = btn.nextElementSibling;
+  detalle.style.display =
+    detalle.style.display === "block" ? "none" : "block";
+}
+</script>
+
+<script>
+function abrirImagen(src){
+  document.getElementById("visor").style.display="flex";
+  document.getElementById("imgGrande").src=src;
+}
+
+function cerrarImagen(){
+  document.getElementById("visor").style.display="none";
+}
+</script>
+
+<div id="visor" onclick="cerrarImagen()">
+  <img id="imgGrande">
+</div>
+
+</body>
+</html>
